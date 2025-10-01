@@ -1,0 +1,11 @@
+.flight-card {
+    background-color: #f3f2f2;
+    border-left: 4px solid #0070d2;
+    padding: 1rem;
+    transition: transform 0.2s;
+}
+
+.flight-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}

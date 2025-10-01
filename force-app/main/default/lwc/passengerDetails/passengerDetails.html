@@ -1,0 +1,64 @@
+<template>
+    <lightning-card title="Passenger Details" icon-name="standard:contact">
+        <div class="slds-m-around_medium">
+            <div class="slds-grid slds-gutters slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-input
+                        label="Full Name"
+                        value={passengerName}
+                        onchange={handleNameChange}
+                        required>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-input
+                        type="email"
+                        label="Email"
+                        value={email}
+                        onchange={handleEmailChange}
+                        required>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-input
+                        type="tel"
+                        label="Phone"
+                        value={phone}
+                        onchange={handlePhoneChange}
+                        required>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-input
+                        label="Passport Number"
+                        value={passportNumber}
+                        onchange={handlePassportChange}
+                        required>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-input
+                        type="date"
+                        label="Date of Birth"
+                        value={dateOfBirth}
+                        onchange={handleDobChange}
+                        required>
+                    </lightning-input>
+                </div>
+            </div>
+            <div class="slds-m-top_medium">
+                <lightning-button
+                    variant="brand"
+                    label="Save Passenger Details"
+                    onclick={handleSavePassenger}
+                    disabled={isLoading}>
+                </lightning-button>
+            </div>
+            <template if:true={error}>
+                <div class="slds-m-top_medium">
+                    <p class="slds-text-color_error">{error}</p>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

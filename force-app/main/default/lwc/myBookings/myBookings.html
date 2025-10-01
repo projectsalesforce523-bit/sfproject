@@ -1,0 +1,72 @@
+<template>
+    <lightning-card title="My Bookings" icon-name="standard:orders">
+        <div class="slds-m-around_medium">
+            <lightning-input
+                type="email"
+                label="Enter your email to view bookings"
+                value={email}
+                onchange={handleEmailChange}>
+            </lightning-input>
+            <lightning-button
+                variant="brand"
+                label="Load Bookings"
+                onclick={handleLoadBookings}
+                class="slds-m-top_small">
+            </lightning-button>
+
+            <template if:true={isLoading}>
+                <div class="slds-m-top_medium">
+                    <lightning-spinner alternative-text="Loading bookings..." size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <template if:true={bookings}>
+                <div class="slds-m-top_large">
+                    <template for:each={bookings} for:item="booking">
+                        <div key={booking.Id} class="booking-card slds-box slds-m-bottom_medium">
+                            <div class="slds-grid slds-gutters">
+                                <div class="slds-col slds-size_1-of-2">
+                                    <p class="slds-text-heading_small">{booking.Name}</p>
+                                    <p><strong>Flight:</strong> {booking.Flight__r.Name}</p>
+                                    <p>{booking.Flight__r.Origin__c} → {booking.Flight__r.Destination__c}</p>
+                                    <p><strong>Seat:</strong> {booking.Seat_Number__c} ({booking.Seat_Class__c})</p>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <p><strong>Departure:</strong> <lightning-formatted-date-time value={booking.Flight__r.Departure_Time__c}></lightning-formatted-date-time></p>
+                                    <p><strong>Gate:</strong> {booking.Flight__r.Gate_Number__c}</p>
+                                    <lightning-badge label={booking.Booking_Status__c} class={booking.statusClass}></lightning-badge>
+                                    <lightning-badge label={booking.Payment_Status__c} class="slds-m-left_small"></lightning-badge>
+                                </div>
+                            </div>
+                            <div class="slds-m-top_small">
+                                <template if:true={booking.canCheckIn}>
+                                    <lightning-button
+                                        variant="success"
+                                        label="Check In"
+                                        data-booking-id={booking.Id}
+                                        onclick={handleCheckIn}>
+                                    </lightning-button>
+                                </template>
+                                <template if:true={booking.canCancel}>
+                                    <lightning-button
+                                        variant="destructive"
+                                        label="Cancel Booking"
+                                        data-booking-id={booking.Id}
+                                        onclick={handleCancelBooking}
+                                        class="slds-m-left_small">
+                                    </lightning-button>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-m-top_medium">
+                    <p class="slds-text-color_error">{error}</p>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

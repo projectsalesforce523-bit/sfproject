@@ -1,0 +1,85 @@
+<template>
+    <lightning-card title="Search Flights" icon-name="custom:custom14">
+        <div class="slds-m-around_medium">
+            <div class="slds-grid slds-gutters slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <lightning-input
+                        label="Origin"
+                        value={origin}
+                        onchange={handleOriginChange}
+                        placeholder="Enter origin city"
+                        required>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <lightning-input
+                        label="Destination"
+                        value={destination}
+                        onchange={handleDestinationChange}
+                        placeholder="Enter destination city"
+                        required>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <lightning-input
+                        type="date"
+                        label="Departure Date"
+                        value={departureDate}
+                        onchange={handleDateChange}
+                        required>
+                    </lightning-input>
+                </div>
+            </div>
+            <div class="slds-m-top_medium">
+                <lightning-button
+                    variant="brand"
+                    label="Search Flights"
+                    onclick={handleSearch}
+                    class="slds-m-right_small">
+                </lightning-button>
+            </div>
+
+            <template if:true={isLoading}>
+                <div class="slds-m-top_large slds-text-align_center">
+                    <lightning-spinner alternative-text="Searching flights..." size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <template if:true={flights}>
+                <div class="slds-m-top_large">
+                    <h3 class="slds-text-heading_medium slds-m-bottom_medium">Available Flights</h3>
+                    <template for:each={flights} for:item="flight">
+                        <div key={flight.Id} class="flight-card slds-box slds-m-bottom_small">
+                            <div class="slds-grid slds-gutters">
+                                <div class="slds-col slds-size_1-of-2">
+                                    <p class="slds-text-heading_small">{flight.Name}</p>
+                                    <p>{flight.Origin__c} → {flight.Destination__c}</p>
+                                    <p class="slds-text-color_weak">{flight.Aircraft_Type__c}</p>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <p><strong>Departure:</strong> <lightning-formatted-date-time value={flight.Departure_Time__c}></lightning-formatted-date-time></p>
+                                    <p><strong>Arrival:</strong> <lightning-formatted-date-time value={flight.Arrival_Time__c}></lightning-formatted-date-time></p>
+                                    <p><strong>Gate:</strong> {flight.Gate_Number__c}</p>
+                                </div>
+                            </div>
+                            <div class="slds-m-top_small">
+                                <lightning-button
+                                    variant="brand"
+                                    label="Book Now"
+                                    data-flight-id={flight.Id}
+                                    onclick={handleBookFlight}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-m-top_medium">
+                    <p class="slds-text-color_error">{error}</p>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,77 @@
+<template>
+    <lightning-card title="Select Your Seat" icon-name="custom:custom85">
+        <div class="slds-m-around_medium">
+            <div class="seat-legend slds-m-bottom_medium">
+                <div class="legend-item">
+                    <div class="seat-box available"></div>
+                    <span>Available</span>
+                </div>
+                <div class="legend-item">
+                    <div class="seat-box booked"></div>
+                    <span>Booked</span>
+                </div>
+                <div class="legend-item">
+                    <div class="seat-box selected"></div>
+                    <span>Selected</span>
+                </div>
+                <div class="legend-item">
+                    <div class="seat-box first"></div>
+                    <span>First Class</span>
+                </div>
+                <div class="legend-item">
+                    <div class="seat-box business"></div>
+                    <span>Business</span>
+                </div>
+                <div class="legend-item">
+                    <div class="seat-box premium"></div>
+                    <span>Premium Economy</span>
+                </div>
+                <div class="legend-item">
+                    <div class="seat-box economy"></div>
+                    <span>Economy</span>
+                </div>
+            </div>
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading seats..." size="medium"></lightning-spinner>
+            </template>
+
+            <template if:true={seats}>
+                <div class="seat-map">
+                    <template for:each={seatRows} for:item="row">
+                        <div key={row.number} class="seat-row">
+                            <div class="row-number">{row.number}</div>
+                            <template for:each={row.seats} for:item="seat">
+                                <div key={seat.Id} 
+                                     class={seat.cssClass}
+                                     data-seat-id={seat.Id}
+                                     onclick={handleSeatClick}>
+                                    {seat.Name}
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <template if:true={selectedSeat}>
+                <div class="slds-m-top_medium">
+                    <p class="slds-text-heading_small">Selected Seat: {selectedSeat.Name}</p>
+                    <p>Class: {selectedSeat.Class__c}</p>
+                    <lightning-button
+                        variant="brand"
+                        label="Confirm Seat Selection"
+                        onclick={handleConfirmSelection}
+                        class="slds-m-top_small">
+                    </lightning-button>
+                </div>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-m-top_medium">
+                    <p class="slds-text-color_error">{error}</p>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,85 @@
+<template>
+    <lightning-card title="Payment" icon-name="standard:payment_gateway">
+        <div class="slds-m-around_medium">
+            <div class="payment-summary slds-box slds-m-bottom_medium">
+                <h3 class="slds-text-heading_small">Payment Summary</h3>
+                <p class="slds-m-top_small"><strong>Amount:</strong> <lightning-formatted-number value={amount} format-style="currency" currency-code="USD"></lightning-formatted-number></p>
+            </div>
+
+            <lightning-radio-group
+                name="paymentMethod"
+                label="Select Payment Method"
+                options={paymentMethods}
+                value={selectedMethod}
+                onchange={handleMethodChange}
+                required>
+            </lightning-radio-group>
+
+            <template if:true={showCardForm}>
+                <div class="slds-m-top_medium slds-p-around_medium slds-box">
+                    <lightning-input
+                        label="Card Number"
+                        value={cardNumber}
+                        onchange={handleCardNumberChange}
+                        placeholder="1234 5678 9012 3456"
+                        required>
+                    </lightning-input>
+                    <div class="slds-grid slds-gutters slds-m-top_small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input
+                                label="Expiry Date"
+                                value={expiryDate}
+                                onchange={handleExpiryChange}
+                                placeholder="MM/YY"
+                                required>
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input
+                                label="CVV"
+                                value={cvv}
+                                onchange={handleCvvChange}
+                                placeholder="123"
+                                type="password"
+                                required>
+                            </lightning-input>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <template if:true={showUpiForm}>
+                <div class="slds-m-top_medium slds-p-around_medium slds-box">
+                    <lightning-input
+                        label="UPI ID"
+                        value={upiId}
+                        onchange={handleUpiChange}
+                        placeholder="yourname@upi"
+                        required>
+                    </lightning-input>
+                </div>
+            </template>
+
+            <div class="slds-m-top_medium">
+                <lightning-button
+                    variant="brand"
+                    label="Process Payment"
+                    onclick={handleProcessPayment}
+                    disabled={isLoading}>
+                </lightning-button>
+            </div>
+
+            <template if:true={isLoading}>
+                <div class="slds-m-top_medium">
+                    <lightning-spinner alternative-text="Processing payment..." size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-m-top_medium">
+                    <p class="slds-text-color_error">{error}</p>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
