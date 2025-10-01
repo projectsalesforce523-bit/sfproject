@@ -1,0 +1,69 @@
+I want you to create a complete Salesforce Airline Management System that I can deploy from VS Code to my Salesforce Org without errors. 
+
+Requirements:
+
+1. **Custom Objects**:
+   - Flight__c  
+     Fields: Flight_Number, Origin, Destination, Departure_Time, Arrival_Time, Status (Scheduled, Cancelled, Delayed), Capacity, Gate_Number, Aircraft_Type.
+   - Passenger__c  
+     Fields: Name, Email, Phone, Passport_Number, Date_of_Birth, Loyalty_Status (Silver, Gold, Platinum).
+   - Booking__c  
+     Fields: Booking_Number, Passenger (Lookup to Passenger__c), Flight (Lookup to Flight__c), Status (Confirmed, Waitlisted, Cancelled, Delayed, Checked-In), Seat_Number, Seat_Class (Economy, Premium Economy, Business, First), Ticket_Price, Payment_Status.
+   - Seat__c  
+     Fields: Seat_Number, Class (Picklist: Economy, Premium Economy, Business, First), Is_Booked (Checkbox), Flight (Lookup to Flight__c), Passenger (Lookup to Passenger__c).
+   - Baggage__c  
+     Fields: Baggage_Number, Passenger (Lookup), Booking (Lookup), Weight, Status (Checked-In, Loaded, In-Transit, Delivered).
+   - Payment__c  
+     Fields: Payment_Id, Booking (Lookup), Amount, Method (Card, UPI, NetBanking, Wallet), Status (Paid, Pending, Refunded).
+   - LoyaltyPoints__c  
+     Fields: Passenger (Lookup), Points_Balance, Earned_On_Booking (Auto-calculated), Redeemed_Points.
+
+2. **Core Functionality**:
+   - **Ticket Booking Flow**: Passenger can search flights, enter details, select seat + class, make payment, and confirm booking.
+   - **Passenger Details**: Capture and store passenger details with loyalty points tracking.
+   - **Overbooking Handling**: If bookings exceed capacity, booking status becomes "Waitlisted".
+   - **Flight Cancellation**: If flight is cancelled, all related bookings update to "Cancelled" and payments auto-refund.
+   - **Flight Delay**: If flight is delayed, update departure time, notify passengers (via email alert).
+   - **Seat Mapping**: Interactive grid (rows A-F, numbers 1–30) with classes (Economy/Business/etc). Colors: Green (available), Red (booked), Yellow (Premium Economy), Blue (Business), Purple (First), Highlighted (selected).
+   - **Check-in & Boarding Pass**: Add check-in functionality. When passenger checks in, generate a boarding pass PDF with QR code + flight/seat details.
+   - **Baggage Tracking**: Link passenger baggage to booking. Show baggage status updates.
+   - **Payment Integration (mock)**: Payment object handles ticket purchase. Booking confirmed only if Payment.Status = "Paid".
+   - **Loyalty Program**: Earn loyalty points on bookings, redeem points for discounts on future tickets.
+
+3. **Apex Controllers**:
+   - FlightController: fetch available flights, update/cancel/delay flights.
+   - BookingController: handle booking creation, overbooking logic, cancellations, check-in process.
+   - PassengerController: manage passenger profiles, loyalty points, booking history.
+   - SeatController: fetch seat map with seat classes, assign seats securely.
+   - PaymentController: mock payment flow (set Paid/Pending/Refunded).
+   - BaggageController: track passenger baggage lifecycle.
+
+4. **LWC Components (modern airline-style UI)**:
+   - **flightSearch** → Search flights by origin, destination, date.
+   - **flightDetails** → Show flight info and option to proceed with booking.
+   - **ticketBooking** → Complete flow: enter passenger details + seat class + payment + confirm booking.
+   - **passengerDetails** → Capture passenger profile info (Name, Email, Passport, Loyalty Status).
+   - **seatMap** → Interactive seat grid grouped by class.
+   - **myBookings** → Passenger dashboard with all bookings (Confirmed/Cancelled/Waitlisted/Delayed/Checked-In).
+   - **boardingPass** → Show QR-coded boarding pass after check-in.
+   - **baggageStatus** → Show baggage check-in and delivery updates.
+   - **paymentPage** → Mock UI for payment processing (Paid, Pending, Failed).
+   - **loyaltyDashboard** → Show loyalty points balance, earn history, redeem option.
+   - **adminDashboard** → Airline staff portal to create/manage flights, check seat availability, update status, monitor bookings and baggage.
+
+5. **Deployment**:
+   - Provide full Salesforce DX project structure with `force-app/main/default` containing objects, fields, Apex classes, LWCs.
+   - Include all `meta.xml` files for deployment via `sfdx force:source:push`.
+   - Add Apex test classes for at least 75%+ coverage.
+   - Ensure all references and schema API names are correct.
+
+6. **UI/UX**:
+   - Use modern airline booking design (like Indigo, Emirates, or Delta).
+   - SLDS + optional Tailwind CSS for styling.
+   - Responsive for mobile and desktop.
+   - Seat Map and Boarding Pass must look professional and user-friendly.
+
+Deliverables:
+- Full Salesforce DX project with schema, Apex, LWCs.
+- Ready-to-deploy package with zero errors.
+- Professional and modular design to showcase as a standout project.
