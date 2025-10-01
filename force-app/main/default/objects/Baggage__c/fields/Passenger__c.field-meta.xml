@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Passenger__c</fullName>
+    <label>Passenger</label>
+    <type>Lookup</type>
+    <required>true</required>
+    <referenceTo>Passenger__c</referenceTo>
+    <relationshipLabel>Baggage</relationshipLabel>
+    <relationshipName>Baggage</relationshipName>
+</CustomField>

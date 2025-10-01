@@ -1,0 +1,26 @@
+modules = ["nodejs-20"]
+[agent]
+expertMode = true
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Salesforce Project Validator"
+
+[[workflows.workflow]]
+name = "Salesforce Project Validator"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "node validate-project.js"
+
+[workflows.workflow.metadata]
+outputType = "console"
